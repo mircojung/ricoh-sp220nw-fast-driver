@@ -22,7 +22,6 @@ fn main() {
     println!("cargo:rustc-link-search=native={}", out_dir);
     println!("cargo:rustc-link-lib=cb");
     println!("cargo:rustc-link-lib=cupsimage");
-    println!("cargo:rustc-link-lib=jbig");
     println!("cargo:rerun-if-changed=src/c_bridge.c");
     println!("cargo:rerun-if-changed=build.rs");
 }

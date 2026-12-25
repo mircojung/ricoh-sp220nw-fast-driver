@@ -1,7 +1,7 @@
 # Clean-Room Specification — Ricoh SP 220Nw DDST over raw port 9100
 
 Derived only from our own capture (`captures/cups_trace.pcap`) and black-box
-probes against `10.10.11.209:9100` (Python stdlib socket). No foreign driver
+probes against `PRINTER_IP:9100` (Python stdlib socket). No foreign driver
 code was consulted.
 
 ## 1. Why the old setup is slow (Phase 2)
@@ -76,6 +76,6 @@ Job end:
 - Local filter run on a 31 MB CUPS raster: **0.04–0.06 s** to produce the
   DDST stream (vs. 155 s old IPP path).
 - `/tmp/black.ddst` (black-rectangle page) sent with
-  `nc -w 3 10.10.11.209 9100 < /tmp/black.ddst` — sent in ~2 s; printer
+  `nc -w 3 PRINTER_IP 9100 < /tmp/black.ddst` — sent in ~2 s; printer
   afterwards answered `@PJL INFO ID` normally. Physical paper output must be
   confirmed by the user.

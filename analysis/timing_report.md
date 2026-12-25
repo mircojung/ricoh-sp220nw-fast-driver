@@ -1,7 +1,7 @@
-# Timing-Report — RICOH-SP220Nw (10.10.11.209), Phase 2
+# Timing-Report — RICOH-SP220Nw (PRINTER_IP), Phase 2
 
 Capture: `captures/cups_trace.pcap` (gitignored) — 895 Pakete, 200 KiB, 194.52 s,
-11:50:59.816–11:54:14.341 CET, Interface `enp4s0` (Client 10.10.11.90).
+11:50:59.816–11:54:14.341 CET, Interface `enp4s0` (Client CLIENT_IP).
 SHA256: `789168c981c16dc9c3151c67e82461def7156f857b4fa2477e24da12b13933cb`
 
 Testjob: `RICOH-SP220Nw-22`, 1 Seite Text (`analysis/test.txt`, 1024 Bytes),
@@ -37,4 +37,4 @@ eingereicht 11:50:59, `lpstat -W completed` meldete ihn 11:53:41 abgeschlossen
 2. **Die ~3 Minuten bestehen aus zwei Teilen:**
    - **130,8 s Stille:** Der erste `Get-Printer-Attributes`-Request (t=6.08) wurde vom Drucker nicht beantwortet; CUPS/Client wartete, retransmittierte und baute die Verbindung erst nach ~129 s ab. Danach funktionierte IPP sofort.
    - **~24,6 s Polling:** Nach `Send-Document` (t=136.98) pollte CUPS `Get-Job-Attributes`/`Get-Printer-Attributes`, bis der Job abgeschlossen war.
-3. Folgerung für Phase 3: Ein Raw-Port-9100-Filter (`socket://10.10.11.209:9100`, DDST/JBIG1) umgeht **beide** IPP-Schleifen — Discovery, `Get-Printer-Attributes`-Hang und Job-Polling. Die Verzögerung ist ein IPP-/Firmware-Verhalten, kein Raster-Problem. (Ursache des ersten Hangs — Wake-up/Firmware — ist aus dem Capture nicht bewiesen, nur das Symptom ist belegt.)
+3. Folgerung für Phase 3: Ein Raw-Port-9100-Filter (`socket://PRINTER_IP:9100`, DDST/JBIG1) umgeht **beide** IPP-Schleifen — Discovery, `Get-Printer-Attributes`-Hang und Job-Polling. Die Verzögerung ist ein IPP-/Firmware-Verhalten, kein Raster-Problem. (Ursache des ersten Hangs — Wake-up/Firmware — ist aus dem Capture nicht bewiesen, nur das Symptom ist belegt.)

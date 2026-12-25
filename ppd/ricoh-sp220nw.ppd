@@ -20,4 +20,4 @@
 *DefaultResolution: 600x600
 *ColorModel Gray/Black and White: "<</cupsColorSpace 3/cupsColorOrder 0/cupsCompression 0>>setpagedevice"
 *DefaultColorModel: Gray
-*cupsFilter: "application/vnd.cups-raster 0 rastertoddst"
+*cupsFilter: "application/vnd.cups-raster 0 -"
