@@ -1,0 +1,23 @@
+*PPD-Adobe: "4.3"
+*%%%% PPD file for Ricoh SP 220Nw with CUPS.
+*%%%% Developed for rastertoddst (CUPS raster -> DDST/JBIG1 on raw 9100).
+*Manufacturer: "Ricoh"
+*ModelName: "SP 220Nw"
+*ProductType: Laser
+*PortType: Network
+*FormatVersion: 1.0
+*DisplayName: "Ricoh SP 220Nw (DDST, raw 9100)"
+*ShortDisplayName: "Ricoh SP 220Nw"
+*PrinterType 1:
+*InterfaceScheme NetWare:
+*HWMargins 9 9 9 9:
+*LengthUnit Points:
+*OutputBin 1:
+*PageSize A4: "<</MediaPosition 0>>setpagedevice"
+*PageSize Letter: "<</MediaPosition 1>>setpagedevice"
+*DefaultPageSize: A4
+*Resolution 600x600/600 dpi: "<</HWResolution[600 600]/cupsBitsPerColor 8/cupsRowCount 0/cupsRowFeed 0/cupsRowStep 0>>setpagedevice"
+*DefaultResolution: 600x600
+*ColorModel Gray/Black and White: "<</cupsColorSpace 3/cupsColorOrder 0/cupsCompression 0>>setpagedevice"
+*DefaultColorModel: Gray
+*cupsFilter: "application/vnd.cups-raster 0 rastertoddst"
