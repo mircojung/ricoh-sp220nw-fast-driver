@@ -1,0 +1,2 @@
+RICOH SP220Nw timing test
+Phase 2 capture test
