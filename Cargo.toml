@@ -3,7 +3,7 @@ name = "fastipp"
 version = "0.1.0"
 edition = "2021"
 homepage = "https://748.io"
-repository = "https://748.io"
+repository = "https://github.com/mircojung/ricoh-sp220nw-fast-driver"
 
 [dependencies]
 
