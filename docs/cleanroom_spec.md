@@ -21,8 +21,9 @@ code was consulted.
    (`image/pwg-raster`) using only `libcupsimage`
    (`cupsRasterOpen` / `cupsRasterReadHeader2` / `cupsRasterReadPixels` /
    `cupsRasterWriteHeader2` / `cupsRasterWritePixels` with
-   `CUPS_RASTER_WRITE_PWG`). No hand-written raster parser, no pixel
-   manipulation: the conversion is a passthrough.
+   `CUPS_RASTER_WRITE_PWG`). No hand-written raster parser. The only
+   pixel manipulation is inverting `cupsColorSpace 3` (DeviceK) pixels
+   (see §3) — all other colorspaces pass through unchanged.
 3. `src/main.rs` sends a single `POST /ipp/print` (IPP `Print-Job` 0x0002,
    `document-format: image/pwg-raster`) via HTTP/1.1, `Connection: close`.
    The target comes exclusively from the queue's `DEVICE_URI`
@@ -33,11 +34,12 @@ code was consulted.
 - CUPS DeviceK, 8-bit: **0 = white, 255 = black** (verified locally with a
   black-rectangle test page: first rows all `0x00`).
 - 1-bit raster: **1 = black**, MSB-first — already correct in PWG.
-- The bridge passes pixels unchanged. Inverting them breaks printing:
-  live jobs 51 (blanket inversion) and 52 (8-bit-only inversion) printed
-  white-on-black; job 57 (passthrough) printed correctly, and job 59
-  (real image: small black logo + black→white gradient) printed correctly.
-  There is no `<128`/`>=128` threshold anywhere in the shipped code.
+- DeviceK (`cupsColorSpace 3`) pixels must be inverted (8-bit `255-v`,
+  1-bit bitwise NOT): Firefox's `ColorModel=Gray` jobs (cs==3) printed
+  white-on-black in jobs 73/96 and correctly in job 103 after the fix.
+  Other colorspaces (e.g. cs==18 SW) pass through unchanged — blanket
+  inversion (jobs 51/52) broke those, and there is no
+  `<128`/`>=128` threshold anywhere in the shipped code.
 - Stock CUPS converts DeviceK to RGB (`cupsColorSpace 1`) when writing PWG;
   fastipp instead forwards DeviceK (`cupsColorSpace 3`) and the printer
   accepts it — verified by live prints.

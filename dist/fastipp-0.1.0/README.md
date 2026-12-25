@@ -28,8 +28,9 @@ whole time (measured in `captures/cups_trace.pcap` — see
 Result: print start in **milliseconds-to-seconds** instead of minutes.
 
 Verified live against a real SP 220Nw: text, rectangles and a real image
-(small black logo + black→white gradient) all print correctly — the bridge
-passes pixels unchanged (no inversion, no thresholding).
+(small black logo + black→white gradient) all print correctly. The bridge
+passes pixels unchanged except for DeviceK (`cupsColorSpace 3`, e.g.
+Firefox `ColorModel=Gray`), which it inverts — no thresholding.
 
 ### Protocol quirks discovered (documented in `docs/cleanroom_spec.md`)
 
