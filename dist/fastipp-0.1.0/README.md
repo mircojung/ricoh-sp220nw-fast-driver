@@ -27,6 +27,10 @@ whole time (measured in `captures/cups_trace.pcap` — see
 
 Result: print start in **milliseconds-to-seconds** instead of minutes.
 
+Verified live against a real SP 220Nw: text, rectangles and a real image
+(small black logo + black→white gradient) all print correctly — the bridge
+passes pixels unchanged (no inversion, no thresholding).
+
 ### Protocol quirks discovered (documented in `docs/cleanroom_spec.md`)
 
 - The printer's IPP stack rejects the 2-byte *group version* in attribute
@@ -61,7 +65,7 @@ lp -d RICOH-SP220Nw-FAST -o job-sheets=none /etc/hostname
 - `ppd/ricoh-sp220nw.ppd` — minimal PPD (no `*cupsFilter`; CUPS hands the
   raster straight to the backend)
 - `analysis/` — timing measurements from the captured trace
-- `docs/cleanroom_spec.md` — observed protocol behaviour (clean-room notes)
+- `docs/cleanroom_spec.md` — observed protocol behaviour and verified pixel semantics (clean-room notes)
 - `captures/` — local `.pcap` files, gitignored
 
 ## License

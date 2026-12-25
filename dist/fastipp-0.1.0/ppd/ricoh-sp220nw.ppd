@@ -1,12 +1,12 @@
 *PPD-Adobe: "4.3"
 *%%%% PPD file for Ricoh SP 220Nw with CUPS.
-*%%%% Developed for rastertoddst (CUPS raster -> DDST/JBIG1 on raw 9100).
+*%%%% Developed for fastipp (CUPS raster -> PWG raster via libcupsimage, direct IPP).
 *Manufacturer: "Ricoh"
 *ModelName: "SP 220Nw"
 *ProductType: Laser
 *PortType: Network
 *FormatVersion: 1.0
-*DisplayName: "Ricoh SP 220Nw (DDST, raw 9100)"
+*DisplayName: "Ricoh SP 220Nw (fast direct IPP)"
 *ShortDisplayName: "Ricoh SP 220Nw"
 *PrinterType 1:
 *InterfaceScheme NetWare:
