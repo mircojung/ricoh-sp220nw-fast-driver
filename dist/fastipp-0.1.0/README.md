@@ -1,5 +1,7 @@
 # fastipp — delay-free direct-IPP driver for host-based Ricoh lasers (SP 220Nw)
 
+A project by [748.io](https://748.io).
+
 `fastipp` is a small CUPS backend that prints to host-based (GDI) Ricoh
 laser printers such as the **SP 220Nw** without the multi-minute stalls the
 stock CUPS flow suffers from.
@@ -67,3 +69,7 @@ lp -d RICOH-SP220Nw-FAST -o job-sheets=none /etc/hostname
 MIT — see `LICENSE`. This is a clean-room implementation based on observed
 network traffic and public CUPS/libcupsimage interfaces; it contains no code
 from any vendor driver.
+
+---
+
+Built by [748.io](https://748.io) — more at [https://748.io](https://748.io).
