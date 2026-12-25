@@ -41,10 +41,18 @@ int raster_to_pwg(int in_fd, int out_fd) {
             rc = 5;
             break;
         }
-        /* No pixel inversion: live tests 51 (blanket) and 52 (8-bit only)
-         * both printed white-on-black, identical. Pixel flipping alone
-         * does not fix it — suspect header color space (DeviceK cs=3)
-         * interpretation by the printer instead. Passthrough test next. */
+        /* DeviceK (cs==3) is inverted relative to what the printer expects:
+         * live jobs 73/96 (Firefox options, ColorModel=Gray -> cs==3)
+         * printed white-on-black, while cs==18 (SW) jobs printed correctly.
+         * Invert only cs==3 pixels: 8-bit as 255-v, 1-bit as bitwise NOT.
+         * Other colorspaces pass through unchanged (jobs 57/59, real image). */
+        if (hdr.cupsColorSpace == 3) {
+            if (hdr.cupsBitsPerColor == 1) {
+                for (size_t i = 0; i < total; i++) pixels[i] = (unsigned char)~pixels[i];
+            } else {
+                for (size_t i = 0; i < total; i++) pixels[i] = (unsigned char)(255 - pixels[i]);
+            }
+        }
         if (cupsRasterWriteHeader2(out, &hdr) == 0) { rc = 6; break; }
         if (cupsRasterWritePixels(out, pixels, (unsigned)total) != (unsigned)total) {
             rc = 7;
