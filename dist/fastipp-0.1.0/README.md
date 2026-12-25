@@ -39,7 +39,23 @@ Firefox `ColorModel=Gray`), which it inverts — no thresholding.
   (exactly what CUPS itself does).
 - The printer stalls for ~60 s after invalid documents; don't fuzz it.
 
-## Build & install
+## Simple setup (no build needed)
+
+The PPD alone is not enough — the CUPS backend binary must also be
+installed. The `dist/fastipp-0.1.0.tar.gz` release includes a prebuilt
+binary, so:
+
+```sh
+tar -xzf fastipp-0.1.0.tar.gz
+cd fastipp-0.1.0
+./install.sh 192.168.1.50 /ipp/print RICOH-SP220Nw-FAST
+lp -d RICOH-SP220Nw-FAST -o job-sheets=none some.pdf
+```
+
+Prerequisites: CUPS and Ghostscript. `sudo` is used once for the
+backend/queue.
+
+## Build & install from source
 
 Requirements: `cargo`, `gcc`, libcups development files
 (`/usr/include/cups/raster.h`, `libcupsimage`), CUPS running.
